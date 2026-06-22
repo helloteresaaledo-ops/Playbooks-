@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook — EOHA 2026 — Ana Maria da Roda Husman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16335E;
+    --navy-light:#234B82;
+    --coral:#E0692E;
+    --sage:#8FC2A0;
+    --cream:#FAF6EC;
+    --paper:#FFFDF8;
+    --ink:#1C1B19;
+    --ink-soft:#55554f;
+    --gold:#D7A23A;
+    --line:#E4DCC8;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .marker{font-family:'Caveat',cursive;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--navy);
+    color:#fff;
+    padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:13px;letter-spacing:.04em;
+  }
+  nav .brand{font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.12em;color:#fff;}
+  nav .brand span{color:var(--coral);}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;}
+  nav a{text-decoration:none;color:#cdd8eb;font-weight:500;}
+  nav a:hover{color:#fff;}
+  @media (max-width:680px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);
+    color:#fff;
+    padding:64px 24px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle at 85% 18%, rgba(224,105,46,0.18), transparent 45%),
+                      radial-gradient(circle at 8% 90%, rgba(143,194,160,0.14), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:880px;margin:0 auto;position:relative;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--sage);font-weight:600;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(48px,9vw,86px);
+    line-height:.95;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:normal;color:var(--coral);}
+  .hero p.lede{
+    font-size:18px;color:#dbe3f1;max-width:540px;margin:18px 0 30px;line-height:1.55;
+  }
+  .meta-row{
+    display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#aebbd6;margin-bottom:36px;
+  }
+  .meta-row span{
+    border:1px solid rgba(255,255,255,.2);
+    padding:6px 12px;border-radius:99px;
+  }
+
+  /* formula */
+  .formula{
+    display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+    margin-top:8px;
+  }
+  .formula .chip{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;
+    padding:14px 18px;
+    font-size:13px;
+    min-width:150px;
+  }
+  .formula .chip b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:3px;}
+  .formula .chip.k b{color:#fff;} 
+  .formula .chip.r b{color:var(--sage);}
+  .formula .chip.o b{color:var(--coral);}
+  .formula .op{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#7e8aa6;}
+  .formula .eq{font-family:'Space Grotesk',sans-serif;font-size:26px;color:#fff;font-weight:700;}
+  .formula .result{
+    background:var(--coral);color:#fff;border-radius:10px;padding:14px 22px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
+  }
+
+  /* ---------- GENERIC SECTION ---------- */
+  section{max-width:1040px;margin:0 auto;padding:72px 24px;}
+  .section-head{margin-bottom:36px;max-width:680px;}
+  .section-tag{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:var(--coral);margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px;line-height:1.1;}
+  .section-head p{color:var(--ink-soft);font-size:16px;line-height:1.6;margin:0;}
+
+  /* ---------- BIO ---------- */
+  .bio-wrap{
+    display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;
+  }
+  .bio-wrap img{border-radius:10px;}
+  .bio-wrap h3{font-size:24px;margin:0 0 4px;}
+  .bio-wrap .role{color:var(--coral);font-weight:600;font-size:14px;margin-bottom:14px;}
+  .bio-wrap .quote{font-family:'Caveat',cursive;font-size:24px;color:var(--navy);line-height:1.3;}
+  @media (max-width:640px){.bio-wrap{grid-template-columns:1fr;text-align:center;}}
+
+  /* ---------- KEYNOTE CARDS ---------- */
+  .keynote-visual{margin-bottom:40px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);}
+  .kn-grid{display:grid;gap:16px;}
+  .kn-card{
+    display:grid;grid-template-columns:130px 1fr;gap:0;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .kn-card .crop{height:100%;min-height:120px;overflow:hidden;background:var(--navy);}
+  .kn-card .crop img{width:100%;height:100%;object-fit:cover;}
+  .kn-card .body{padding:20px 22px;display:grid;grid-template-columns:30px 1fr;gap:14px;}
+  .kn-card .num{
+    font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--navy);
+    opacity:.35;
+  }
+  .kn-card p{margin:0;font-size:15.5px;line-height:1.55;}
+  .kn-card p b{color:var(--navy);}
+  @media (max-width:600px){
+    .kn-card{grid-template-columns:1fr;}
+    .kn-card .crop{height:90px;}
+  }
+
+  /* ---------- ROUNDTABLE TIMELINE ---------- */
+  .rt-visual{margin-bottom:44px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);}
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{
+    content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+    background-image:linear-gradient(var(--line) 60%, transparent 40%);
+    background-size:2px 12px;
+  }
+  .pair{position:relative;margin-bottom:34px;}
+  .pair::before{
+    content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--coral);border:3px solid var(--cream);
+  }
+  .pair .k-tag{
+    display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:600;
+    padding:5px 12px;border-radius:99px;margin-bottom:10px;
+  }
+  .pair .k-text{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.5;}
+  .pair .r-card{
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--sage);
+    border-radius:0 10px 10px 0;overflow:hidden;
+    display:grid;grid-template-columns:150px 1fr;
+  }
+  .pair .r-card .crop{background:var(--navy);overflow:hidden;min-height:100px;}
+  .pair .r-card .crop img{width:100%;height:100%;object-fit:cover;}
+  .pair .r-card .text{padding:16px 20px;}
+  .pair .r-card .who{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:var(--navy);margin-bottom:6px;
+  }
+  .pair .r-card p{margin:0;font-size:15px;line-height:1.55;}
+  @media (max-width:600px){
+    .pair .r-card{grid-template-columns:1fr;}
+    .pair .r-card .crop{height:80px;}
+  }
+
+  /* ---------- OUTCOMES ---------- */
+  .outcomes-cat{margin-bottom:44px;}
+  .cat-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .cat-head .thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;flex-shrink:0;border:1px solid var(--line);background:var(--navy);}
+  .cat-head .thumb img{width:100%;height:100%;object-fit:cover;}
+  .cat-head h3{
+    font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);
+    margin:0;flex:1;display:flex;align-items:center;gap:10px;
+  }
+  .cat-head h3::after{content:"";flex:1;height:1px;background:var(--line);}
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:680px){.card-grid{grid-template-columns:1fr;}}
+  .out-card{
+    display:block;text-decoration:none;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    position:relative;
+  }
+  .out-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,51,94,.1);border-color:var(--coral);}
+  .out-card .when{font-size:12px;color:var(--coral);font-weight:600;margin-bottom:6px;display:block;}
+  .out-card .title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--navy);margin:0 0 6px;line-height:1.3;}
+  .out-card .desc{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin:0;}
+  .out-card .arrow{position:absolute;top:18px;right:18px;font-size:16px;color:var(--coral);}
+  .out-card.placeholder{
+    border-style:dashed;background:transparent;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;min-height:110px;color:var(--ink-soft);
+  }
+  .out-card.placeholder .plus{font-size:24px;color:var(--coral);margin-bottom:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);color:#cdd8eb;padding:48px 24px;text-align:center;font-size:13px;
+  }
+  footer .vt{font-family:'Space Grotesk',sans-serif;color:#fff;font-weight:600;font-size:15px;margin-bottom:6px;}
+  footer a{color:var(--sage);text-decoration:none;}
+  footer .note{max-width:520px;margin:20px auto 0;color:#8b9ab9;font-size:12px;line-height:1.6;}
+
+  /* print */
+  @media print{
+    nav{display:none;}
+    .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section{padding:36px 18px;break-inside:avoid;}
+    .out-card,.kn-card,.pair{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">VISIBLE THINKING <span>/ Playbook</span></div>
+  <ul>
+    <li><a href="#keynote">Keynote</a></li>
+    <li><a href="#roundtable">Roundtable</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">EOHA Annual Scientific Meeting 2026 · CSIC, Madrid</span>
+    <h1>Play<em>book</em></h1>
+    <p class="lede">From the room to the next step. The essence of Ana Maria da Roda Husman's keynote and of Roundtable 1, translated into concrete actions for the team.</p>
+    <div class="meta-row">
+      <span>18–20 May 2026</span>
+      <span>Session: Environmental Health as the Missing Pillar of One Health</span>
+      <span>Graphic recording · Teresa Aledo</span>
+    </div>
+    <div class="formula">
+      <div class="chip k"><b>Keynote</b>highlights from Ana Maria</div>
+      <span class="op">+</span>
+      <div class="chip r"><b>Roundtable</b>insights from the experts</div>
+      <span class="op">+</span>
+      <div class="chip o"><b>Outcomes</b>next steps</div>
+      <span class="eq">=</span>
+      <div class="result">Playbook</div>
+    </div>
+  </div>
+</header>
+
+<section id="bio">
+  <div class="bio-wrap">
+    <img src="playbook-assets/ana-maria-bio.jpg" alt="Ana Maria da Roda Husman">
+    <div>
+      <h3>Ana Maria da Roda Husman</h3>
+      <div class="role">Head of Dept. Environmental Infectious Diseases · RIVM (the Netherlands)</div>
+      <p class="quote">"It is time to add the environment to our One Health arena."</p>
+    </div>
+  </div>
+</section>
+
+<section id="keynote">
+  <div class="section-head">
+    <span class="section-tag">01 · Keynote</span>
+    <h2>What Ana Maria said</h2>
+    <p>Six ideas, in the order she built them on stage — from the diagnosis of risk to the call for a change in governance. Each one paired with its own fragment, cropped straight from the graphic recording.</p>
+  </div>
+
+  <div class="keynote-visual">
+    <img src="playbook-assets/ana-maria-keynote.png" alt="Graphic recording of Ana Maria's keynote">
+  </div>
+
+  <div class="kn-grid">
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h01.png" alt=""></div>
+      <div class="body">
+        <div class="num">01</div>
+        <p><b>The environment is no longer context: it is the main driver of global health risk.</b> Five of the major global risks of the coming decade are perceived as environmental in origin — and the trend is set to worsen.</p>
+      </div>
+    </div>
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h02.png" alt=""></div>
+      <div class="body">
+        <div class="num">02</div>
+        <p><b>Higher temperatures, more bacteria growth.</b> Warmer waters project 2 to 3 times more infections. Micro and nano plastics travel as carriers of pathogens and resistance genes, reaching populations that were never expected to be exposed.</p>
+      </div>
+    </div>
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h03.png" alt=""></div>
+      <div class="body">
+        <div class="num">03</div>
+        <p><b>Wastewater surveillance is powerful and underused.</b> It can detect a pathogen before the first notified case, with a method sensitive enough to pick up signals from a few individuals among thousands.</p>
+      </div>
+    </div>
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h04.png" alt=""></div>
+      <div class="body">
+        <div class="num">04</div>
+        <p><b>Improving sanitation could limit the global burden of antimicrobial resistance (AMR)</b> — confirmed by a global wastewater surveillance study spanning more than 90 countries.</p>
+      </div>
+    </div>
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h05.png" alt=""></div>
+      <div class="body">
+        <div class="num">05</div>
+        <p><b>The tools already exist. What's missing is their place in decision-making.</b> We already have effective tools, but they are not embedded in decision-making systems — and governance is still reactive instead of preventive.</p>
+      </div>
+    </div>
+    <div class="kn-card">
+      <div class="crop"><img src="playbook-assets/k-h06.png" alt=""></div>
+      <div class="body">
+        <div class="num">06</div>
+        <p><b>The closing line, turned into a headline:</b> "It is time to add the environment to our One Health arena." The environment stops being the missing piece of the model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roundtable" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="section-head">
+    <span class="section-tag">02 · Roundtable</span>
+    <h2>What the panel echoed back</h2>
+    <p>Every idea from the keynote found an echo — sometimes supportive, sometimes a critical nuance — in Roundtable 1: "Environmental Health as the Missing Pillar of One Health," with Heim Imberechts (EOHA), Ricardo Carapeto (AEMPS), Carlos Das Neves (EFSA), Jordi Figuerola (EBD-CSIC), Pablo Sagredo (UNEP) and Ana Maria herself (RIVM).</p>
+  </div>
+
+  <div class="rt-visual">
+    <img src="playbook-assets/roundtable-1.jpg" alt="Graphic recording of Roundtable 1">
+  </div>
+
+  <div class="timeline">
+
+    <div class="pair">
+      <span class="k-tag">Echo of Keynote 01</span>
+      <p class="k-text">The environment as the driver of risk, not the backdrop.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p1.png" alt=""></div>
+        <div class="text">
+          <div class="who">Carlos Das Neves · EFSA</div>
+          <p>The environment is still treated as an externality. Political recognition is real — "we are in the best political momentum" — but it still needs to land in concrete action.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <span class="k-tag">Echo of Keynote 02</span>
+      <p class="k-text">Pollution and microplastics as vectors of resistance.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p2.png" alt=""></div>
+        <div class="text">
+          <div class="who">Panel · open discussion</div>
+          <p>Lab evidence on heavy metals co-selecting for resistance is solid, but field research confirming that relationship outside the lab is still missing — alongside a lack of signals for vector species and data not yet ready for AI-level integration.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <span class="k-tag">Echo of Keynote 03</span>
+      <p class="k-text">Environmental surveillance: detecting before the first case.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p3.png" alt=""></div>
+        <div class="text">
+          <div class="who">Jordi Figuerola · EBD-CSIC</div>
+          <p>The West Nile Virus case in Spain: risk-based vector surveillance detected the virus before the first cases were recorded. The regional government later decided to fund a permanent network of 117 traps.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <span class="k-tag">Echo of Keynote 04 + 05</span>
+      <p class="k-text">Tools are ready, governance is still reactive.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p4.png" alt=""></div>
+        <div class="text">
+          <div class="who">Panel · Spanish case</div>
+          <p>An urban misting fountain caused a legionella outbreak among children and pets — closed one month after its inauguration. The panel calls for a mandatory One Health check before any infrastructure change.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <span class="k-tag">Cross-cutting echo</span>
+      <p class="k-text">The real bottleneck: funding.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p5.png" alt=""></div>
+        <div class="text">
+          <div class="who">Ricardo Carapeto · AEMPS / Pablo Sagredo · UNEP</div>
+          <p>Of the €122 billion Europe invests in R&amp;D every year, only around €20 billion runs through Horizon Europe. The rest depends on 27 national governments — without anchoring at country level, there is no continuity once the European project ends.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <span class="k-tag">Panel closing</span>
+      <p class="k-text">Ana Maria's headline, handed back by the table.</p>
+      <div class="r-card">
+        <div class="crop"><img src="playbook-assets/r-p6.png" alt=""></div>
+        <div class="text">
+          <div class="who">Final consensus of the Roundtable</div>
+          <p>"There is no One Health without the environmental component: it is not an option, it is an obligation." With one warning attached: we need to sell it better, and connect it to today's urgency — not a threat that's "10 years away."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="outcomes">
+  <div class="section-head">
+    <span class="section-tag">03 · Actionable Outcomes</span>
+    <h2>Clickable next steps</h2>
+    <p>This is the part every client finishes writing. Below are the real next steps already live in the EOHA 2026 ecosystem — and the open slots for whatever the client decides next, based on their own roadmap.</p>
+  </div>
+
+  <div class="outcomes-cat">
+    <div class="cat-head">
+      <div class="thumb"><img src="playbook-assets/o-events.png" alt=""></div>
+      <h3>Events &amp; Congresses</h3>
+    </div>
+    <div class="card-grid">
+      <a class="out-card" href="https://www.onehealthassoc.eu/news-events/events" target="_blank" rel="noopener">
+        <span class="when">30 Jun – 1 Jul 2026 · RIVM, Bilthoven (NL)</span>
+        <p class="title">EOHA Symposium: including the environmental pillar in One Health</p>
+        <p class="desc">Hosted at Ana Maria's own institute. A direct continuation of her keynote's argument.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="out-card" href="https://www.onehealthassoc.eu/news-events/events" target="_blank" rel="noopener">
+        <span class="when">23–26 Jun 2026 · Bari (Italy)</span>
+        <p class="title">10th Conference on Emerging Zoonoses and Transboundary Diseases</p>
+        <p class="desc">Registration and abstract submission open. Connects with Jordi Figuerola's vector surveillance case.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="out-card" href="https://www.onehealthassoc.eu/news-events/latest-news" target="_blank" rel="noopener">
+        <span class="when">28 May 2026 · Online webinar</span>
+        <p class="title">PEITHO / EU Health Policy Platform — One Health Research &amp; Innovation</p>
+        <p class="desc">Co-organised by EOHA. Speaks directly to the funding bottleneck raised at the table.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="out-card placeholder" href="#">
+        <span class="plus">+</span>
+        Next event from the client's own sector
+      </a>
+    </div>
+  </div>
+
+  <div class="outcomes-cat">
+    <div class="cat-head">
+      <div class="thumb"><img src="playbook-assets/o-resources.png" alt=""></div>
+      <h3>Reports &amp; Resources</h3>
+    </div>
+    <div class="card-grid">
+      <a class="out-card" href="https://www.who.int/publications/i/item/9789240075924" target="_blank" rel="noopener">
+        <span class="when">FAO · UNEP · WOAH · WHO (Quadripartite)</span>
+        <p class="title">One Health Priority Research Agenda for AMR</p>
+        <p class="desc">62 research areas across 5 pillars. The scientific roadmap referenced by the panel.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="out-card" href="https://eoha-asm2026.eu/" target="_blank" rel="noopener">
+        <span class="when">Official congress website</span>
+        <p class="title">EOHA-ASM 2026 — programme, committee and venue</p>
+        <p class="desc">Permanent reference to link this Playbook back to the event's source.</p>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="outcomes-cat">
+    <div class="cat-head">
+      <div class="thumb"><img src="playbook-assets/o-training.png" alt=""></div>
+      <h3>Training &amp; Workshops</h3>
+    </div>
+    <div class="card-grid">
+      <a class="out-card" href="https://www.onehealthassoc.eu/news-events/events" target="_blank" rel="noopener">
+        <span class="when">EOHA-funded call</span>
+        <p class="title">Tackling Emerging Vector-Borne Diseases in Europe</p>
+        <p class="desc">EOHA-funded workshop to build research networks. Connects to the 117-trap network mentioned at the table.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="out-card placeholder" href="#">
+        <span class="plus">+</span>
+        Tailored internal training (to define with the client)
+      </a>
+    </div>
+  </div>
+
+  <div class="outcomes-cat">
+    <div class="cat-head">
+      <div class="thumb"><img src="playbook-assets/o-network.png" alt=""></div>
+      <h3>Networking &amp; internal next step</h3>
+    </div>
+    <div class="card-grid">
+      <div class="out-card" style="cursor:default;">
+        <span class="when">Map of actors quoted at the table</span>
+        <p class="title">FAO · UNEP · WOAH · WHO · EFSA · AEMPS · EBD-CSIC · RIVM</p>
+        <p class="desc">Reference directory to identify who to contact first, depending on the chosen next step.</p>
+      </div>
+      <a class="out-card placeholder" href="#">
+        <span class="plus">+</span>
+        Next step for [Client]
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="vt">VISIBLE THINKING</div>
+  <div>Graphic recording &amp; visual facilitation · Teresa Aledo</div>
+  <div style="margin-top:6px;"><a href="https://www.teresaaledo.com" target="_blank" rel="noopener">teresaaledo.com</a></div>
+  <p class="note">This Playbook was built from the graphic recording, the speaker bio, and the transcripts of the keynote and Roundtable 1 at the EOHA Annual Scientific Meeting 2026 (CSIC, Madrid). All visual fragments are cropped directly from the original graphic recordings. Links in the Outcomes section point to official EOHA, WHO, and congress sources; cards marked with "+" are left open to complete together with the client. Printable version: use "Print → Save as PDF" from the browser.</p>
+</footer>
+
+</body>
+</html>
